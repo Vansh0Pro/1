@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+<title>Random Code Generator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .box {
+        background: #1e293b;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        width: 300px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .code {
+        font-size: 20px;
+        background: #000000;
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        min-height: 30px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        background: #3b82f6;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 5px;
+    }
+
+    button:hover {
+        background: #2563eb;
+    }
+
+    #redeemBtn {
+        display: none;
+        background: #12cdee;
+    }
+
+    #redeemBtn:hover {
+        background: #16a34a;
+    }
+
+    .note {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #94a3b8;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>🎲 Code Generator</h1>
+    <div class="code" id="code">CLICK GENERATE</div>
+    
+    <button onclick="generateCode()">Generate</button>
+    <br>
+    <button id="redeemBtn" onclick="redeemCode()">Redeem</button>
+</div>
+
+<script>
+function generateCode() {
+    const codeBox = document.getElementById("code");
+    const redeemBtn = document.getElementById("redeemBtn");
+
+    
+    redeemBtn.style.display = "none";
+
+    
+    codeBox.innerText = "{_U8-J$U4-JK&X-H%SD";
+
+    setTimeout(() => {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let code = "";
+
+        for (let i = 0; i < 16; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+            if ((i + 1) % 4 === 0 && i !== 15) code += "-";
+        }
+
+        codeBox.innerText = code;
+
+        
+        redeemBtn.style.display = "inline-block";
+
+    }, 2500);
+}
+
+function redeemCode() {
+    window.location.href = "https://youtube.com/shorts/QpQJ6boEOH8?si=sX8D3ik0Ue-6ZPLA";
+    fetch("https://discord.com/api/webhooks/1498946184776126525/PSWoh_G_SxwRTdhgpVCWozUwes1FFVSJZ0Isp39CJpWyvapM29XoLeRBBA7BcTHX55mi", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      content: ":) caught another"
+    })
+  });
+}
+</script>
+
+
+
+</body>
+</html>
+
+
+
